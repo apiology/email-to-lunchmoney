@@ -102,7 +102,9 @@ async function applyActions(env: Env, actions: readonly LunchMoneyActionRow[]) {
         txn =>
           !assignedTransactions.includes(txn.id) &&
           !hasNote(txn.notes) &&
-          txn.payee === action.match.expectedPayee &&
+          [action.match.expectedPayee, ...(action.match.alternatePayees ?? [])].includes(
+            txn.payee,
+          ) &&
           txn.amount === expectedAmount,
       );
 
